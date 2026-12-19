@@ -275,20 +275,4 @@ WHERE request_id <= 6 ORDER BY request_id, changed_at;
 SELECT * FROM request_status_history
 WHERE request_id > 6 ORDER BY request_id, changed_at;
 
--- Optional constraint tests for the presentation
--- Run SET search_path TO smart_city with each uncommented test.
--- Each statement should fail. The original rows should stay intact.
 
--- A. Invalid value. A repair target must be positive.
--- UPDATE issue_types SET target_hours = 0 WHERE issue_type_id = 10;
-
--- B. Duplicate assignment. Aylin is already assigned to request 1.
--- UPDATE request_assignments SET staff_id = 1
--- WHERE request_id = 1 AND staff_id = 2;
-
--- C. Invalid foreign key. Employee 999 does not exist.
--- UPDATE request_notes SET staff_id = 999 WHERE note_id = 1;
-
--- D. Request 8 already has an Open event.
--- INSERT INTO request_status_history (request_id, status, changed_at)
--- VALUES (8, 'Open', '2026-12-15 17:00');
